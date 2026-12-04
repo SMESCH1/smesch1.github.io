@@ -13,7 +13,7 @@ export interface Entrada {
 }
 
 export const DOCENCIA: Entrada[] = [
-  { titulo: { en: 'AI in Psychology & Neurosciences', es: 'IA en Psicología y Neurociencias' }, lugar: 'Humai', desde: 2023, hasta: null, actual: true,
+  { titulo: { en: 'AI in Psychology & Neurosciences', es: 'IA en Psicología y Neurociencias' }, lugar: 'Humai', desde: 2023, hasta: 2026,
     desc: { en: 'AI applications for clinical and research settings in psychology and neurosciences.', es: 'Aplicaciones de IA para entornos clínicos y de investigación en psicología y neurociencias.' } },
   { titulo: { en: 'AI in Mental Health', es: 'IA en Salud Mental' }, lugar: 'Fundación Foro', desde: 2025,
     desc: { en: 'Theory on AI and a practical workshop on AI tools for mental health professionals.', es: 'Teoría sobre IA y taller práctico de herramientas de IA para profesionales de la salud mental.' } },
@@ -41,8 +41,9 @@ export const PUBLICACIONES: Publicacion[] = [
 ];
 
 export const EXPERIENCIA: Entrada[] = [
-  { titulo: { en: 'AI and Neuroscience Mentor', es: 'Mentor en IA y Neurociencias' }, lugar: 'Humai', desde: 2026, hasta: null, actual: true },
+  { titulo: { en: 'GenAI Workshop Leader', es: 'Workshop Leader de IA Generativa' }, lugar: 'TUMO Buenos Aires', desde: 2026, hasta: null, actual: true },
   { titulo: { en: 'Freelance Data Scientist', es: 'Científico de datos freelance' }, lugar: 'Universidad Favaloro', desde: 2026, hasta: null, actual: true },
+  { titulo: { en: 'AI and Neuroscience Mentor', es: 'Mentor en IA y Neurociencias' }, lugar: 'Humai', desde: 2026, hasta: 2026 },
   { titulo: { en: 'Academic Director', es: 'Director Académico' }, lugar: 'Humai', desde: 2023, hasta: 2026 },
   { titulo: igual('Quality Control Manager'), lugar: 'Further Languages', desde: 2020, hasta: 2022 },
   { titulo: { en: 'Associate Researcher', es: 'Investigador asistente' }, lugar: 'Universidad Favaloro', desde: 2019, hasta: 2023 },

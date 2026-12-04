@@ -12,7 +12,7 @@ const en = {
   portada: {
     roles: 'AI Engineer Jr. · Data Scientist · Neuroscientist',
     frase: ['Bridging cognitive ', 'neuroscience', ' and deep learning'] as Titulo,
-    bajada: 'Licensed psychologist and data scientist. AI and Neuroscience Mentor at Humai, researcher at Universidad Favaloro and MSc in AI student at UdeSA.',
+    bajada: 'Licensed psychologist and data scientist. GenAI Workshop Leader at TUMO, researcher at Universidad Favaloro and MSc in AI student at UdeSA.',
     verProyectos: 'See projects',
     verInvestigacion: 'View research',
     contacto: 'Contact',
@@ -37,7 +37,7 @@ const en = {
     titulo: ['', 'About', ''] as Titulo,
     parrafos: [
       "I hold a degree in Psychology with a specialization in Neurosciences and I'm writing my thesis for the Master's in AI at UdeSA.",
-      'I work as an AI and Neuroscience Mentor at Humai, leading educational strategy and advanced AI training. I also work freelance as a Data Scientist at the Vocational and Occupational Guidance department of Universidad Favaloro.',
+      'I lead generative AI workshops at TUMO Buenos Aires. I also work freelance as a Data Scientist at the Vocational and Occupational Guidance department of Universidad Favaloro.',
       'My main interest is ==AI for mental health==: using machine learning to interpret brain signals, clinical data and behavioral patterns. I have research experience in neuroscience and behavioral science, and I teach AI for clinical and research settings.',
       'I have hands-on experience in development and applied machine learning (PyTorch, LLMs, RAG), data engineering (pipelines, dbt, Airflow) and product (Next.js, FastAPI).',
     ],
@@ -66,7 +66,7 @@ const es: Textos = {
   portada: {
     roles: 'AI Engineer Jr. · Data Scientist · Neurocientífico',
     frase: ['Entre la ', 'neurociencia', ' cognitiva y el deep learning'],
-    bajada: 'Licenciado en Psicología y científico de datos. Mentor en IA y Neurociencias en Humai, investigador en la Universidad Favaloro y estudiante de la Maestría en IA de UdeSA.',
+    bajada: 'Licenciado en Psicología y científico de datos. Workshop Leader de IA Generativa en TUMO, investigador en la Universidad Favaloro y estudiante de la Maestría en IA de UdeSA.',
     verProyectos: 'Ver proyectos',
     verInvestigacion: 'Ver investigación',
     contacto: 'Contacto',
@@ -91,7 +91,7 @@ const es: Textos = {
     titulo: ['Sobre ', 'mí', ''],
     parrafos: [
       'Soy Licenciado en Psicología con orientación en Neurociencias y estoy haciendo mi tesis de la Maestría en IA en UdeSA.',
-      'Trabajo como Mentor en IA y Neurociencias en Humai, donde lidero la estrategia educativa y la formación avanzada en IA. También trabajo freelance como científico de datos en el departamento de Orientación Vocacional y Ocupacional de la Universidad Favaloro.',
+      'Doy los workshops de IA generativa de TUMO Buenos Aires. También trabajo freelance como científico de datos en el departamento de Orientación Vocacional y Ocupacional de la Universidad Favaloro.',
       'Me interesa la ==IA para la salud mental==: usar machine learning para interpretar señales cerebrales, datos clínicos y patrones de comportamiento. Tengo experiencia de investigación en neurociencias y ciencias del comportamiento, y enseño IA para entornos clínicos y de investigación.',
       'Tengo experiencia práctica en desarrollo y machine learning aplicado (PyTorch, LLMs, RAG), data engineering (pipelines, dbt, Airflow) y producto (Next.js, FastAPI).',
     ],
