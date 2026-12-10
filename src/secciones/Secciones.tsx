@@ -75,6 +75,7 @@ export function Proyectos() {
                   ? <a className="enlace" href={p.codigo} target="_blank" rel="noopener noreferrer">{t.proyectos.codigo}</a>
                   : <span className="privado">{t.proyectos.privado}</span>}
                 {p.demo && <a className="enlace" href={p.demo} target="_blank" rel="noopener noreferrer">{t.proyectos.demo}</a>}
+                {p.video && <a className="enlace" href={`${import.meta.env.BASE_URL}${p.video}`} target="_blank" rel="noopener noreferrer">{t.proyectos.video}</a>}
               </div>
             </motion.article>
           );
