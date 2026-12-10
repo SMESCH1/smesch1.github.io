@@ -10,6 +10,8 @@ export interface Proyecto {
   /** El repo en GitHub. Si falta, el repo es privado: la carta lo dice y no enlaza (sería un 404). */
   codigo?: string;
   demo?: string;
+  /** Un video corto servido desde public/. */
+  video?: string;
   /** Una cifra con fuente. 0.79: benchmark histórico de la tesis 2023 (README de ASD-detection).
    *  29: tests de calidad de datos (README de medallion-pipeline-airflow-dbt).
    *  1225: tests de Vitest que pasan en mi-amigo-el-fit (`npx vitest run`, 15/11/2026; crece con cada plan). */
@@ -18,6 +20,19 @@ export interface Proyecto {
 }
 
 export const PROYECTOS: Proyecto[] = [
+  {
+    // Repo privado del equipo (lcgno/MIA-taller-de-desarrollo): sin enlace al código.
+    id: 'ratonia', nodo: 'H_UC', demo: 'https://ratonia.ar', video: 'ratonia-demo.mp4',
+    tech: ['FastAPI', 'React', 'Embeddings (e5)', 'Supabase / Vercel'],
+    textos: {
+      en: { temas: 'Full-stack · Semantic search · Fintech', titulo: 'RATONIA',
+        desc: 'Which card or wallet to pay each purchase with. It reads promo terms, applies caps and minimums, and splits the purchase between two cards when that saves more. MSc in AI team project. Code available on request.',
+        region: 'Intraparietal sulcus · numbers' },
+      es: { temas: 'Full-stack · Búsqueda semántica · Fintech', titulo: 'RATONIA',
+        desc: 'Con qué tarjeta o billetera conviene pagar cada compra. Cuenta topes y mínimos, y reparte la compra entre dos tarjetas si así se ahorra más. Proyecto en equipo de la Maestría en IA. Escribime si querés ver el código.',
+        region: 'Surco intraparietal · números' },
+    },
+  },
   {
     id: 'asd', nodo: 'H_CC', codigo: 'https://github.com/SMESCH1/ASD-detection',
     tech: ['scikit-learn', 'PyTorch / GNN', 'MLflow', 'fMRI / ABIDE'],
