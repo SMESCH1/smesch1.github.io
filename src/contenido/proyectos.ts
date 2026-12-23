@@ -1,4 +1,5 @@
-// Los proyectos del portfolio. Fuente: el sitio publicado (rama main) y los README de cada repo.
+// Los proyectos del portfolio, en el orden en que los ve un reclutador: primero los agentes en producción (FDE / AI
+// Engineer), después data science e investigación. Plan: Curriculum Vitae/cv/plan-portfolio-ia.md (22/12/2026).
 // Cada uno tiene su nodo en el cerebro de la portada; las regiones son un guiño, no anatomía exacta.
 import type { Idioma } from '../lib/preferencias';
 
@@ -12,7 +13,7 @@ export interface Proyecto {
   demo?: string;
   /** Un video corto servido desde public/. */
   video?: string;
-  /** Una cifra con fuente. 0.79: benchmark histórico de la tesis 2023 (README de ASD-detection).
+  /** Una cifra con fuente. 34: ADRs numerados en `docs/adr` del repo privado de TIAN (22/12/2026).
    *  29: tests de calidad de datos (README de medallion-pipeline-airflow-dbt).
    *  1225: tests de Vitest que pasan en mi-amigo-el-fit (`npx vitest run`, 15/11/2026; crece con cada plan). */
   cifra?: { valor: number; decimales: number };
@@ -21,89 +22,45 @@ export interface Proyecto {
 
 export const PROYECTOS: Proyecto[] = [
   {
-    // Repo privado del equipo (lcgno/MIA-taller-de-desarrollo): sin enlace al código.
+    // Repo privado (SMESCH1/tian). Fuente: su README, PROXIMOS-PASOS.md y los ADR 0003, 0016 y 0024.
+    // Acá no van nombres de máquinas, IPs, el módulo de finanzas ni datos del vault.
+    id: 'tian', nodo: 'H_R',
+    tech: ['Claude Code headless', 'FastAPI / React', 'Ollama fallback', 'Docker · CI'],
+    cifra: { valor: 34, decimales: 0 },
+    textos: {
+      en: { temas: 'AI agents · Production · Human-in-the-loop', titulo: 'TIAN: personal AI agent',
+        desc: 'An agent that runs every day on my own server since September 2026: it captures links and PDFs from Telegram, compiles a wiki and sends a daily brief. The agent only proposes actions and the backend executes them after I confirm. It runs sandboxed with a tool allowlist, privacy is enforced by file permissions (not by the prompt), it falls back to a local model, and a watchdog alerts on silence.',
+        region: 'Prefrontal hub · executive control', cifra: 'architecture decisions (ADRs)' },
+      es: { temas: 'Agentes de IA · Producción · Humano en el loop', titulo: 'TIAN: agente de IA personal',
+        desc: 'Un agente que corre todos los días en mi propio servidor desde septiembre de 2026: captura links y PDFs desde Telegram, compila una wiki y manda un brief diario. El agente solo propone acciones y el backend las ejecuta cuando las confirmo. Corre aislado y con una lista cerrada de herramientas, la privacidad la imponen los permisos (no el prompt), tiene respaldo en un modelo local y un watchdog avisa si se queda callado.',
+        region: 'Hub prefrontal · control ejecutivo', cifra: 'decisiones de arquitectura' },
+    },
+  },
+  {
+    // Proyecto integrador del Taller de Desarrollo (MIA, UdeSA), equipo de 4; Sebastián hizo la mayor parte.
+    // El repo es de otro integrante y es privado: sin enlace al código. La app está abierta en ratonia.ar (23/12/2026).
+    // Cifras: eval/resultados_*.md del repo (búsqueda en producción 119 de 149; optimizador 30 de 30; p95 0,065 s).
     id: 'ratonia', nodo: 'H_UC', demo: 'https://ratonia.ar', video: 'ratonia-demo.mp4',
-    tech: ['FastAPI', 'React', 'Embeddings (e5)', 'Supabase / Vercel'],
+    tech: ['FastAPI · Vercel', 'e5 embeddings', 'Supabase', 'Playwright E2E'],
     textos: {
-      en: { temas: 'Full-stack · Semantic search · Fintech', titulo: 'RATONIA',
-        desc: 'Which card or wallet to pay each purchase with. It reads promo terms, applies caps and minimums, and splits the purchase between two cards when that saves more. MSc in AI team project. Code available on request.',
-        region: 'Intraparietal sulcus · numbers' },
-      es: { temas: 'Full-stack · Búsqueda semántica · Fintech', titulo: 'RATONIA',
-        desc: 'Con qué tarjeta o billetera conviene pagar cada compra. Cuenta topes y mínimos, y reparte la compra entre dos tarjetas si así se ahorra más. Proyecto en equipo de la Maestría en IA. Escribime si querés ver el código.',
-        region: 'Surco intraparietal · números' },
+      en: { temas: 'Applied AI · PoC · Evaluation', titulo: 'RATONIA: which card to pay with',
+        desc: 'Tells you which payment method saves the most on each purchase, using promotions captured every morning from five Argentine banks and wallets. Semantic search plus an optimizer, evaluated on frozen datasets: 80% category accuracy on 149 queries, 30 of 30 optimizer cases, p95 latency of 65 ms. Team project for the MSc in AI; I built most of it.',
+        region: 'Frontal cortex · planning' },
+      es: { temas: 'IA aplicada · PoC · Evaluación', titulo: 'RATONIA: con qué tarjeta conviene pagar',
+        desc: 'Te dice con qué medio de pago ahorrás más en cada compra, con las promociones que captura cada mañana de cinco bancos y billeteras argentinas. Búsqueda semántica y un optimizador, evaluados sobre conjuntos congelados: 80 % de aciertos de rubro en 149 consultas, 30 de 30 casos del optimizador y latencia p95 de 65 ms. Proyecto en equipo de la Maestría en IA; hice la mayor parte.',
+        region: 'Corteza frontal · planificación' },
     },
   },
   {
-    id: 'asd', nodo: 'H_CC', codigo: 'https://github.com/SMESCH1/ASD-detection',
-    tech: ['scikit-learn', 'PyTorch / GNN', 'MLflow', 'fMRI / ABIDE'],
-    cifra: { valor: 0.79, decimales: 2 },
+    // Repo privado hasta limpiar el historial (plan-portfolio-ia.md, punto 5): sin enlace por ahora.
+    id: 'informessi', nodo: 'H_LR',
+    tech: ['Claude agent', 'LLM-as-judge evals', 'RAG', 'GitHub Actions'],
     textos: {
-      en: { temas: 'Neuroscience · Deep learning · fMRI', titulo: 'ASD Biomarker Detection via Machine Learning',
-        desc: 'Binary ASD/control classification on rs-fMRI functional connectivity from ABIDE I (1,102 subjects, AAL2 atlas), comparing logistic regression, MLP and GNN.',
-        region: 'Whole-brain connectivity', cifra: 'AUC to beat · 2023 thesis' },
-      es: { temas: 'Neurociencias · Deep learning · fMRI', titulo: 'Detección de biomarcadores de TEA con machine learning',
-        desc: 'Clasificación binaria TEA/control sobre conectividad funcional rs-fMRI de ABIDE I (1102 sujetos, atlas AAL2), comparando regresión logística, MLP y GNN.',
-        region: 'Conectividad de todo el cerebro', cifra: 'AUC a superar · tesis 2023' },
-    },
-  },
-  {
-    id: 'onto', nodo: 'H_LL', codigo: 'https://github.com/SMESCH1/ontogenia-artificial',
-    tech: ['Pythia', 'Transformers', 'Python', 'Data science'],
-    textos: {
-      en: { temas: 'NLP · Cognitive science · Research', titulo: 'Ontogenia Artificial',
-        desc: 'Longitudinal study of syntactic emergence in Pythia and its alignment with human language acquisition. NLP research project investigating U-shaped learning curves.',
-        region: "Broca's area · syntax" },
-      es: { temas: 'NLP · Ciencia cognitiva · Investigación', titulo: 'Ontogenia Artificial',
-        desc: 'Estudio longitudinal de la emergencia sintáctica en Pythia y su alineación con la adquisición del lenguaje humano. Proyecto de investigación en NLP sobre curvas de aprendizaje en U.',
-        region: 'Área de Broca · sintaxis' },
-    },
-  },
-  {
-    id: 'dann', nodo: 'R2', codigo: 'https://github.com/SMESCH1/abide-dann-cv',
-    tech: ['PyTorch', 'CNN', 'DANN', 'fMRI'],
-    textos: {
-      en: { temas: 'Deep learning · Medical imaging · CV', titulo: 'ABIDE DANN: Computer Vision',
-        desc: 'ASD vs. control classification from rs-fMRI treated as a computer-vision problem. CNNs with adversarial domain generalization (DANN) align features across acquisition sites. MSc in AI project.',
-        region: 'Occipital lobe · vision' },
-      es: { temas: 'Deep learning · Imágenes médicas · CV', titulo: 'ABIDE DANN: visión por computadora',
-        desc: 'Clasificación TEA/control desde rs-fMRI planteada como un problema de visión por computadora. CNNs con generalización de dominio adversarial (DANN) alinean las features entre sitios de adquisición. Proyecto de la Maestría en IA.',
-        region: 'Lóbulo occipital · visión' },
-    },
-  },
-  {
-    id: 'brainhack', nodo: 'H_UR', codigo: 'https://github.com/SMESCH1/autism-classification-brainHack',
-    tech: ['scikit-learn', 'pandas', 'neuroimaging', 'matplotlib'],
-    textos: {
-      en: { temas: 'ML · Mental health · Neuroscience', titulo: 'Autism Classification: BrainHack',
-        desc: 'KMeans clustering and supervised classification (logistic regression) on neuroimaging-derived features for ASD spectrum classification.',
-        region: 'Default mode network · parietal hub' },
-      es: { temas: 'ML · Salud mental · Neurociencias', titulo: 'Clasificación de autismo: BrainHack',
-        desc: 'Clustering (KMeans) y clasificación supervisada (regresión logística) sobre features de neuroimagen para clasificar el espectro autista.',
-        region: 'Red por defecto · nodo parietal' },
-    },
-  },
-  {
-    id: 'medallion', nodo: 'B3', codigo: 'https://github.com/SMESCH1/medallion-pipeline-airflow-dbt',
-    tech: ['Airflow', 'dbt', 'DuckDB', 'pandas'],
-    cifra: { valor: 29, decimales: 0 },
-    textos: {
-      en: { temas: 'Data engineering · dbt · Airflow', titulo: 'Medallion Pipeline: Airflow + dbt',
-        desc: 'End-to-end Bronze → Silver → Gold pipeline. dbt over DuckDB for modeling, Airflow for orchestration.',
-        region: 'Temporal lobe · memory', cifra: 'automated data quality tests' },
-      es: { temas: 'Data engineering · dbt · Airflow', titulo: 'Pipeline medallion: Airflow + dbt',
-        desc: 'Pipeline de punta a punta Bronze → Silver → Gold. dbt sobre DuckDB para el modelado, Airflow para la orquestación.',
-        region: 'Lóbulo temporal · memoria', cifra: 'tests de calidad de datos' },
-    },
-  },
-  {
-    id: 'informessi', nodo: 'H_LR', codigo: 'https://github.com/SMESCH1/InforMessi',
-    tech: ['Ollama / Groq', 'RAG', 'Telegram API', 'GitHub Actions'],
-    textos: {
-      en: { temas: 'LLM · RAG · Automation', titulo: 'InforMessi',
-        desc: 'LLM editorial pipeline that writes and publishes daily Telegram posts about the Argentine national football team, with an anti-repetition RAG. Runs daily on GitHub Actions.',
+      en: { temas: 'LLM · Evals · Automation', titulo: 'InforMessi',
+        desc: 'Editorial pipeline that writes and publishes a daily Telegram post about the Argentine national football team. An agent with web search drafts it; an eval gate (10 programmatic checks plus an LLM judge) blocks publishing when it fails, an anti-repetition RAG keeps it fresh, and Groq is the fallback model.',
         region: "Wernicke's area · reading the news" },
-      es: { temas: 'LLM · RAG · Automatización', titulo: 'InforMessi',
-        desc: 'Pipeline editorial con LLM que escribe y publica posts diarios en Telegram sobre la Selección Argentina, con un RAG anti-repetición. Corre todos los días en GitHub Actions.',
+      es: { temas: 'LLM · Evals · Automatización', titulo: 'InforMessi',
+        desc: 'Pipeline editorial que escribe y publica un post diario en Telegram sobre la Selección Argentina. Lo redacta un agente con búsqueda web; un gate de evaluación (10 chequeos programáticos y un LLM como juez) bloquea la publicación si falla, un RAG anti-repetición evita repetir temas y Groq queda como modelo de respaldo.',
         region: 'Área de Wernicke · leer las noticias' },
     },
   },
@@ -123,40 +80,54 @@ export const PROYECTOS: Proyecto[] = [
     },
   },
   {
-    id: 'socratia', nodo: 'T1', codigo: 'https://github.com/SMESCH1/SOCRATIA',
-    tech: ['Next.js 16', 'Supabase', 'Tailwind v4', 'Motion'],
+    // Tesis de la MIA, en curso y sin publicar: repo privado. Fuente: docs/ESTADO_ACTUAL.md (21/12/2026).
+    // No se afirman resultados: el holdout no se abrió y en train los enfoques dan cerca del azar.
+    id: 'asd', nodo: 'H_CC',
+    tech: ['nilearn', 'scikit-learn', 'fMRIPrep / AAL3', 'ABIDE I + II'],
     textos: {
-      en: { temas: 'Full-stack · Next.js · Supabase', titulo: 'SocratIA',
-        desc: 'Gamified philosophy learning app: themed islands, missions with interactive theory and quizzes, XP and daily streaks.',
-        region: 'Frontal pole · abstract thought' },
-      es: { temas: 'Full-stack · Next.js · Supabase', titulo: 'SocratIA',
-        desc: 'App gamificada para aprender filosofía: islas temáticas, misiones con teoría interactiva y quizzes, XP y rachas diarias.',
-        region: 'Polo frontal · pensamiento abstracto' },
+      en: { temas: 'Neuroscience · ML · Research (MSc thesis)', titulo: 'Language network in autism',
+        desc: 'My MSc in AI thesis, with a cognitive neuroscience lab: functional connectivity of the language network in autism, from rs-fMRI (ABIDE I and II). Matched pairs within each site, motion control (QC-FC), a sealed holdout and every configuration chosen on training data only. In progress.',
+        region: 'Whole-brain connectivity' },
+      es: { temas: 'Neurociencias · ML · Investigación (tesis)', titulo: 'Red del lenguaje en autismo',
+        desc: 'Mi tesis de la Maestría en IA, junto a un laboratorio de neurociencia cognitiva: conectividad funcional de la red del lenguaje en el autismo, con rs-fMRI (ABIDE I y II). Pares emparejados dentro de cada sitio, control del movimiento (QC-FC), un holdout sellado y cada configuración elegida solo con datos de entrenamiento. En curso.',
+        region: 'Conectividad de todo el cerebro' },
     },
   },
   {
-    id: 'payments', nodo: 'B1', codigo: 'https://github.com/SMESCH1/fastapi-payments-api',
-    demo: 'https://testing-examen-soft-eng.onrender.com/docs',
-    tech: ['FastAPI', 'unittest', 'GitHub Actions', 'Render'],
+    id: 'dann', nodo: 'R2', codigo: 'https://github.com/SMESCH1/abide-dann-cv',
+    tech: ['PyTorch', 'CNN', 'DANN', 'fMRI'],
     textos: {
-      en: { temas: 'Backend · API · CI/CD', titulo: 'FastAPI Payments API',
-        desc: 'REST payments API with an explicit state machine, unit and integration tests, GitHub Actions CI and auto-deploy to Render.',
-        region: 'Cerebellum · error correction' },
-      es: { temas: 'Backend · API · CI/CD', titulo: 'API de pagos con FastAPI',
-        desc: 'API REST de pagos con máquina de estados explícita, tests unitarios y de integración, CI con GitHub Actions y deploy automático a Render.',
-        region: 'Cerebelo · corrección de errores' },
+      en: { temas: 'Deep learning · Medical imaging · CV', titulo: 'ABIDE DANN: Computer Vision',
+        desc: 'ASD vs. control classification from rs-fMRI treated as a computer-vision problem. CNNs with adversarial domain generalization (DANN) align features across acquisition sites. MSc in AI project.',
+        region: 'Occipital lobe · vision' },
+      es: { temas: 'Deep learning · Imágenes médicas · CV', titulo: 'ABIDE DANN: visión por computadora',
+        desc: 'Clasificación TEA/control desde rs-fMRI planteada como un problema de visión por computadora. CNNs con generalización de dominio adversarial (DANN) alinean las features entre sitios de adquisición. Proyecto de la Maestría en IA.',
+        region: 'Lóbulo occipital · visión' },
     },
   },
   {
-    id: 'stock', nodo: 'H_UL', codigo: 'https://github.com/SMESCH1/stock_price_prediction_MIA',
-    tech: ['PyTorch', 'BETO / NLP', 'yfinance', 'Reddit API'],
+    id: 'onto', nodo: 'H_LL', codigo: 'https://github.com/SMESCH1/ontogenia-artificial',
+    tech: ['Pythia', 'Transformers', 'Python', 'Data science'],
     textos: {
-      en: { temas: 'DL · Finance · NLP', titulo: 'Asset Price Prediction',
-        desc: 'LSTM, GRU and Transformer models for Argentine asset price prediction, combining financial time series with Reddit and news sentiment analysis using BETO.',
-        region: 'Prefrontal cortex · decisions' },
-      es: { temas: 'DL · Finanzas · NLP', titulo: 'Predicción de precios de activos',
-        desc: 'Modelos LSTM, GRU y Transformers para predecir activos financieros argentinos, combinando series temporales con análisis de sentimiento de Reddit y medios usando BETO.',
-        region: 'Corteza prefrontal · decisiones' },
+      en: { temas: 'NLP · Cognitive science · Research', titulo: 'Ontogenia Artificial',
+        desc: 'Longitudinal study of syntactic emergence in Pythia and its alignment with human language acquisition. NLP research project investigating U-shaped learning curves.',
+        region: "Broca's area · syntax" },
+      es: { temas: 'NLP · Ciencia cognitiva · Investigación', titulo: 'Ontogenia Artificial',
+        desc: 'Estudio longitudinal de la emergencia sintáctica en Pythia y su alineación con la adquisición del lenguaje humano. Proyecto de investigación en NLP sobre curvas de aprendizaje en U.',
+        region: 'Área de Broca · sintaxis' },
+    },
+  },
+  {
+    id: 'medallion', nodo: 'B3', codigo: 'https://github.com/SMESCH1/medallion-pipeline-airflow-dbt',
+    tech: ['Airflow', 'dbt', 'DuckDB', 'pandas'],
+    cifra: { valor: 29, decimales: 0 },
+    textos: {
+      en: { temas: 'Data engineering · dbt · Airflow', titulo: 'Medallion Pipeline: Airflow + dbt',
+        desc: 'End-to-end Bronze → Silver → Gold pipeline. dbt over DuckDB for modeling, Airflow for orchestration.',
+        region: 'Temporal lobe · memory', cifra: 'automated data quality tests' },
+      es: { temas: 'Data engineering · dbt · Airflow', titulo: 'Pipeline medallion: Airflow + dbt',
+        desc: 'Pipeline de punta a punta Bronze → Silver → Gold. dbt sobre DuckDB para el modelado, Airflow para la orquestación.',
+        region: 'Lóbulo temporal · memoria', cifra: 'tests de calidad de datos' },
     },
   },
 ];
