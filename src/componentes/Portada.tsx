@@ -36,7 +36,7 @@ export function Portada() {
           </div>
           <div className="redes">
             <a href="https://github.com/SMESCH1" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/sebasti%C3%A1n-mesch-henriques/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/sebastian-mesch-henriques/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <span>{t.portada.ubicacion}</span>
           </div>
         </div>

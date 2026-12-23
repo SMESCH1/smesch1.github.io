@@ -158,7 +158,7 @@ export function Contacto() {
       <div className="contacto">
         <dl className="datos">
           <dt>{t.contacto.email}</dt><dd><a className="enlace" href="mailto:lic.mesch@gmail.com">lic.mesch@gmail.com</a></dd>
-          <dt>LinkedIn</dt><dd><a className="enlace" href="https://www.linkedin.com/in/sebasti%C3%A1n-mesch-henriques/" target="_blank" rel="noopener noreferrer">/in/sebastian-mesch-henriques</a></dd>
+          <dt>LinkedIn</dt><dd><a className="enlace" href="https://www.linkedin.com/in/sebastian-mesch-henriques/" target="_blank" rel="noopener noreferrer">/in/sebastian-mesch-henriques</a></dd>
           <dt>GitHub</dt><dd><a className="enlace" href="https://github.com/SMESCH1" target="_blank" rel="noopener noreferrer">@SMESCH1</a></dd>
           <dt>{t.contacto.ubicacion}</dt><dd>{t.contacto.ubicacionValor}</dd>
         </dl>

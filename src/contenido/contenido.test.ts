@@ -43,6 +43,11 @@ describe('proyectos', () => {
   test('los enlaces al código son de GitHub (un proyecto sin enlace es de un repo privado)', () => {
     for (const p of PROYECTOS) if (p.codigo !== undefined) expect(p.codigo).toMatch(/^https:\/\/github\.com\/SMESCH1\//);
   });
+  test('no enlaza a repos privados (darían 404): TIAN, RATONIA, InforMessi y la tesis van sin enlace al código', () => {
+    const privados = ['tian', 'ratonia', 'informessi', 'asd', 'fit'];
+    for (const id of privados) expect(PROYECTOS.find((p) => p.id === id), id).not.toHaveProperty('codigo');
+    for (const p of PROYECTOS) expect(p.codigo ?? '').not.toMatch(/ASD-detection|InforMessi|stock_price_prediction_MIA/);
+  });
   test('mi-amigo-el-fit está en el hipotálamo y no enlaza a su repo, que es privado (sería un 404)', () => {
     const fit = PROYECTOS.find((p) => p.id === 'fit');
     expect(fit?.nodo).toBe('B2');
