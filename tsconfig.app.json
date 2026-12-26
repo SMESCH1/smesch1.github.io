@@ -23,5 +23,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* La parte de Node del editor de textos se chequea con tsconfig.node.json. */
+  "exclude": ["src/editor/plugin.ts", "src/editor/servidor.ts", "src/editor/servidor.test.ts"]
 }

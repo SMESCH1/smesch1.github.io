@@ -13,6 +13,12 @@ export interface Entrada {
 }
 
 export const DOCENCIA: Entrada[] = [
+  { titulo: { en: 'Computational Neuroscience', es: 'Neurociencia Computacional' }, lugar: 'UCA', desde: 2026, hasta: null, actual: true,
+    desc: { en: 'Undergraduate course in the Behavioral Sciences program.', es: 'Materia de grado de la carrera de Ciencias del Comportamiento.' } },
+  { titulo: { en: 'AI Agents', es: 'Agentes de IA' }, lugar: 'Humai', desde: 2026,
+    desc: { en: 'Classes in the AI agents course, from demo to production.', es: 'Clases del curso de agentes de IA, de la demo a producción.' } },
+  { titulo: igual('LLMs'), lugar: 'Humai', desde: 2026,
+    desc: { en: 'Classes in the large language models course.', es: 'Clases del curso de modelos de lenguaje.' } },
   { titulo: { en: 'AI in Psychology & Neurosciences', es: 'IA en Psicología y Neurociencias' }, lugar: 'Humai', desde: 2023, hasta: 2026,
     desc: { en: 'AI applications for clinical and research settings in psychology and neurosciences.', es: 'Aplicaciones de IA para entornos clínicos y de investigación en psicología y neurociencias.' } },
   { titulo: { en: 'AI in Mental Health', es: 'IA en Salud Mental' }, lugar: 'Fundación Foro', desde: 2025,
@@ -50,9 +56,9 @@ export const EXPERIENCIA: Entrada[] = [
 ];
 
 export const EDUCACION: Entrada[] = [
-  { titulo: { en: "Master's in Artificial Intelligence", es: 'Maestría en Inteligencia Artificial' }, lugar: 'Universidad de San Andrés (UdeSA)', desde: 2025, hasta: null, actual: true },
+  { titulo: { en: "Master's in Artificial Intelligence", es: 'Maestría en Inteligencia Artificial' }, lugar: 'Universidad de San Andrés (UdeSA)', desde: 2025, hasta: 2026 },
   { titulo: { en: "Bachelor's in Psychology (Neurosciences)", es: 'Licenciatura en Psicología (Neurociencias)' }, lugar: 'Universidad Favaloro', desde: 2018, hasta: 2024 },
-  { titulo: igual('Data Scientist Program'), lugar: 'Coder House', desde: 2022, hasta: 2023 },
+  { titulo: { en: 'Data Scientist Program', es: 'Carrera de Data Scientist' }, lugar: 'Coder House', desde: 2022, hasta: 2023 },
   { titulo: { en: 'High School', es: 'Secundario' }, lugar: 'Colegio Nacional de Buenos Aires', desde: 2012, hasta: 2016 },
 ];
 
