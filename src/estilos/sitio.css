@@ -1,35 +1,43 @@
 @import "tailwindcss";
 
-/* ── Tokens de gusto-visual (paleta Resonancia, 11/11/2026). Fuente: ~/.claude/skills/gusto-visual/assets/tokens.css ── */
+/* ── Tokens de gusto-visual (paleta Coral, 17/12/2026). Fuente: ~/.claude/skills/gusto-visual/assets/tokens.css.
+   Mandan el azul y el blanco azulado. No lleva amarillo. ── */
 :root {
-  --placa: #EDEDEB; --tinta: #111214; --tinta-suave: #4C4F55; --linea-placa: #D2D3D5;
-  --resonancia: #131416; --resonancia-alto: #1C1E21; --papel-suave: #A0A4AA; --linea-resonancia: #33363B;
-  --cobalto: #3C6DE4; --sol: #FFD830; --rojo: #E8442E;
+  --placa: #F4F6FF; --tinta: #111214; --tinta-suave: #3F4658; --linea-placa: #C5D3F5;
+  --resonancia: #131416; --resonancia-alto: #151B36; --papel-suave: #C6CFEA; --linea-resonancia: #2E3A66;
+  --cobalto: #3C6DE4;       /* la firma: botones, nodos y gráficos; nunca texto chico (4,0:1) */
+  --cobalto-luz: #7FA4FF;   /* la palabra clave y las cifras sobre noche */
+  --cobalto-hondo: #2F5FDB; /* y sobre claro */
+  --coral: #FF7A7A;         /* un solo detalle: el texto seleccionado, con tinta encima */
+  --lila: #B07BFF; --lila-hondo: #7A3FD6; /* el resaltado en negrita */
+  --degrade-noche: linear-gradient(180deg, #131416 0%, #131416 44%, #151B36 70%, #1F3080 100%);
+  --degrade-claro: linear-gradient(180deg, #F4F6FF 0%, #F4F6FF 40%, #DFE9FF 70%, #B4CCFF 100%);
   --f-titulo: "Piazzolla", Georgia, serif;
   --f-cuerpo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
   --f-formula: "STIX Two Text", Cambria, serif;
-  --f-dato: "Source Code Pro", Consolas, monospace;
   /* curvas de la skill animate: las mismas que 'salida' y 'vaiven' de lib/animacion.ts */
   --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-vaiven: cubic-bezier(0.77, 0, 0.175, 1);
 }
 html.tema-claro, html:not(.tema-oscuro) { --fondo: var(--placa); --texto: var(--tinta); --texto-2: var(--tinta-suave); --linea: var(--linea-placa);
-  --superficie: color-mix(in srgb, white 45%, var(--placa)); --luz: color-mix(in srgb, white 60%, var(--placa)); color-scheme: light; }
+  --superficie: #FBFCFF; --degrade: var(--degrade-claro); --clave: var(--cobalto-hondo); --resaltado: var(--lila-hondo); color-scheme: light; }
 html.tema-oscuro { --fondo: var(--resonancia); --texto: var(--placa); --texto-2: var(--papel-suave); --linea: var(--linea-resonancia);
-  --superficie: var(--resonancia-alto); --luz: color-mix(in srgb, var(--cobalto) 10%, var(--resonancia)); color-scheme: dark; }
+  --superficie: #181C28; --degrade: var(--degrade-noche); --clave: var(--cobalto-luz); --resaltado: var(--lila); color-scheme: dark; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 18px/1.55 var(--f-cuerpo); -webkit-font-smoothing: antialiased; }
+/* El degradé noche (o el claro), fijo a la pantalla: el texto va en la zona lisa de arriba y el azul crece hacia abajo */
+::selection { background: var(--coral); color: var(--tinta); }
+body { margin: 0; background: var(--degrade) fixed, var(--fondo); color: var(--texto); font: 400 18px/1.55 var(--f-cuerpo); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
 .contenedor { max-width: 1168px; margin: 0 auto; padding: 0 48px; }
 .titulo { font-family: var(--f-titulo); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-/* Firma: la palabra clave del título en cobalto y subrayada (gusto-visual, sección 6) */
-.clave { color: var(--cobalto); text-decoration-line: underline; text-decoration-color: var(--cobalto); text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
+/* Firma: la palabra clave del título, solo en el azul y sin subrayado (gusto-visual, 08/12/2026) */
+.clave { color: var(--clave); }
 /* Enlaces de texto: tinta con subrayado cobalto (el cobalto no llega a 4,5:1 para texto chico) */
 .enlace { font-weight: 600; text-decoration: underline; text-decoration-color: var(--cobalto); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.saltar { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--cobalto); color: var(--placa); padding: 10px 14px; border-radius: 6px; font-weight: 700; }
+.saltar { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--cobalto); color: #fff; padding: 10px 14px; border-radius: 6px; font-weight: 700; }
 .saltar:focus { top: 12px; }
 
 /* ── Navegación ── */
@@ -49,22 +57,16 @@ a { color: inherit; }
 .ajustes-celular { margin-top: 12px; }
 
 /* ── Portada ── */
-.portada { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--linea);
-  background: radial-gradient(80% 60% at 26% 20%, var(--luz) 0%, var(--fondo) 72%); } /* luz ambiente (gusto-visual) */
+.portada { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--linea); }
 .portada > .contenedor { display: grid; grid-template-columns: 1.08fr 1fr; gap: 64px; align-items: center; min-height: calc(100vh - 69px); padding-top: 48px; padding-bottom: 56px; }
-.fondo-marca { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--texto); }
-.fondo-marca svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* misma especificidad que .fondo-marca svg: ganan por orden. Dendritas en oscuro, red en claro; una versión por tamaño */
-.tema-claro .fondo-marca .fondo-dendritas, .tema-oscuro .fondo-marca .fondo-red, .fondo-marca .solo-celular { display: none; }
 .roles { font-weight: 600; font-size: 17px; color: var(--texto-2); margin: 0 0 18px; }
 .nombre-grande { font-size: 66px; line-height: 1.04; letter-spacing: -0.018em; }
-.frase { font-size: 34px; line-height: 1.14; margin-top: 28px; max-width: 17em; }
 /* La bajada de la portada, entera en STIX itálica, como el copete de una revista (gusto-visual) */
-.bajada-portada { font-family: var(--f-formula); font-style: italic; font-size: 22px; line-height: 1.42; color: var(--texto-2); margin: 18px 0 0; max-width: 30em; }
+.bajada-portada { font-family: var(--f-formula); font-style: italic; font-size: 22px; line-height: 1.42; color: var(--texto-2); margin: 26px 0 0; max-width: 30em; }
 .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
-/* 19 px en negrita: texto grande para WCAG, porque placa sobre cobalto da 4:1 */
+/* 19 px en negrita: texto grande para WCAG; blanco sobre cobalto da 4,7:1 */
 .boton { font: 700 19px/1 var(--f-cuerpo); padding: 14px 20px; border-radius: 6px; text-decoration: none; border: 2px solid var(--cobalto); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
-.boton.principal { background: var(--cobalto); color: var(--placa); }
+.boton.principal { background: var(--cobalto); color: #fff; }
 .boton.borde { color: var(--texto); background: transparent; }
 @media (hover: hover) and (pointer: fine) { .boton.borde:hover { background: color-mix(in srgb, var(--cobalto) 14%, transparent); } }
 .redes { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--texto-2); font-size: 16px; align-items: center; }
@@ -99,7 +101,7 @@ a { color: inherit; }
 .contador { font-size: 14px; color: var(--texto-2); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
 
 /* ── El cerebro ── */
-.lado-cerebro { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lado-cerebro { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
 .cerebro-caja { position: relative; width: 100%; max-width: 300px; }
 .cerebro { width: 100%; display: block; overflow: visible; }
 .cerebro .arista { stroke: var(--texto); stroke-linecap: round; }
@@ -122,16 +124,6 @@ a { color: inherit; }
 .etiqueta-nodo { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); background: var(--tinta); color: var(--placa);
   font: 600 14px/1.2 var(--f-cuerpo); padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
 .tema-oscuro .etiqueta-nodo { background: var(--placa); color: var(--tinta); }
-.nota-mapa { font-size: 14px; font-style: italic; color: var(--texto-2); margin: 4px 0 0; text-align: center; }
-
-/* Registro de actividad: voz de instrumento (Source Code Pro solo acá, gusto-visual) */
-.registro { width: 100%; max-width: 360px; margin: 0; }
-.registro svg { width: 100%; height: 40px; display: block; }
-.registro svg * { vector-effect: non-scaling-stroke; }
-.registro .traza { stroke: var(--texto); stroke-width: 1.5; opacity: .75; }
-.registro .eje { stroke: var(--texto-2); stroke-width: 1; }
-.registro .marca-proyecto { stroke: var(--cobalto); stroke-width: 2; }
-.registro figcaption { font-family: var(--f-dato); font-size: 12px; color: var(--texto-2); margin-top: 2px; }
 
 /* ── Secciones ── */
 .seccion { position: relative; padding: 112px 0; border-bottom: 1px solid var(--linea); }
@@ -157,7 +149,7 @@ a { color: inherit; }
 .proyecto h3 a { text-decoration: none; }
 .proyecto .desc { font-size: 17px; line-height: 1.5; color: var(--texto-2); margin: 0 0 18px; }
 .cifra { display: flex; align-items: baseline; gap: 10px; margin: 0 0 18px; }
-.cifra .num { font-family: var(--f-titulo); font-weight: 600; font-size: 42px; color: var(--cobalto); line-height: 1; } /* cifras grandes en la firma, nunca en rojo */
+.cifra .num { font-family: var(--f-titulo); font-weight: 600; font-size: 42px; color: var(--clave); line-height: 1; } /* cifras grandes en el azul de la firma */
 .cifra .lbl { font-size: 15px; color: var(--texto-2); }
 .tech { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: auto 0 0; }
 .tech li { font-size: 14px; line-height: 1.3; padding: 4px 10px; border: 1px solid var(--linea); border-radius: 999px; color: var(--texto-2); }
@@ -186,12 +178,8 @@ a { color: inherit; }
 
 .sobre { display: grid; grid-template-columns: 3fr 2fr; gap: 80px; }
 .sobre-texto p { margin: 0 0 20px; font-size: 19px; line-height: 1.6; max-width: 36em; }
-/* El resaltador recto: en claro, bloque sol (del 24 % al 88 % de la línea) que se extiende al verse; en oscuro, sol y negrita */
-.resaltado { color: var(--tinta); font-weight: 600; padding: 0 .12em; margin: 0 -.12em;
-  background: linear-gradient(var(--sol), var(--sol)) no-repeat 0 66.7% / 0% 64%;
-  transition: background-size .7s var(--ease-salida) .15s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.resaltado.visto { background-size: 100% 64%; }
-.tema-oscuro .resaltado { color: var(--sol); background: none; transition: none; }
+/* El resaltador: la frase que importa, en negrita lila y sin bloque (gusto-visual, 18/12/2026). Como mucho dos por página */
+.resaltado { background: none; color: var(--resaltado); font-weight: 700; }
 .stack { margin: 0; }
 .stack dt { font-weight: 600; font-size: 15px; color: var(--texto-2); margin: 0 0 4px; }
 .stack dd { margin: 0 0 20px; font-size: 17px; }
@@ -218,11 +206,7 @@ a { color: inherit; }
   .boton-menu { display: inline-flex; }
   .nav .nombre { font-size: 17px; }
   .portada > .contenedor { grid-template-columns: 1fr; gap: 48px; min-height: 0; padding-top: 40px; padding-bottom: 56px; }
-  .fondo-marca { bottom: auto; height: 640px; }
-  .fondo-marca .solo-escritorio { display: none; }
-  .tema-oscuro .fondo-marca .fondo-dendritas.solo-celular, .tema-claro .fondo-marca .fondo-red.solo-celular { display: block; }
   .nombre-grande { font-size: 42px; }
-  .frase { font-size: 26px; margin-top: 20px; }
   .bajada-portada { font-size: 19px; }
   .boton { padding: 13px 16px; }
   .marco { height: 232px; }
@@ -243,5 +227,4 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .progreso { animation: none; }
   .semilla { animation: none; }
-  .resaltado { transition: none; }
 }

@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import type { PointerEvent as EventoPuntero } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ARISTAS, HUBS, NODOS, VB, caminata, camino, par, radio, saltos } from './grafo';
+import { ARISTAS, NODOS, VB, caminata, camino, par, radio, saltos } from './grafo';
 import { RedCerebral } from './RedCerebral';
-import { emitirPulso } from './senales';
 import { SALIDA, SVG_NS, conMouse, gsap, reducido, token, useGSAP } from '../lib/animacion';
 
 const ORIGEN = 'S3'; // la señal del proyecto sube desde el tronco
@@ -23,7 +22,7 @@ interface Props {
  *  - Cada proyecto tiene un nodo (aro punteado): tocarlo lo abre en el carrusel.
  *  - Al cambiar de proyecto, una señal cobalto sube desde el tronco por el camino más corto y lo deja encendido.
  *  - Semilla: con el mouse sobre cualquier nodo se enciende su vecindario (a uno y dos saltos).
- *  - Señales de fondo tenues, que el registro de actividad escucha. */
+ *  - Señales de fondo tenues. */
 export function CerebroInteractivo({ proyectos, activo, onElegir, etiqueta, enPantalla }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const visible = useRef(enPantalla);
@@ -81,8 +80,7 @@ export function CerebroInteractivo({ proyectos, activo, onElegir, etiqueta, enPa
         const base = Number(arista.getAttribute('stroke-opacity'));
         viaje
           .call(() => { gsap.timeline().to(arista, { strokeOpacity: base + 0.3, duration: 0.1 }).to(arista, { strokeOpacity: base, duration: 0.5 }); })
-          .to(punto, { attr: { cx: x, cy: y }, duration: 0.45, ease: 'none' })
-          .call(() => emitirPulso(HUBS.includes(ruta[i]) ? 0.16 : 0.07));
+          .to(punto, { attr: { cx: x, cy: y }, duration: 0.45, ease: 'none' });
       }
       viaje.to(punto, { opacity: 0, duration: 0.2 });
       gsap.delayedCall(gsap.utils.random(0.5, 1.1), lanzar);
@@ -124,8 +122,7 @@ export function CerebroInteractivo({ proyectos, activo, onElegir, etiqueta, enPa
         .to(arista, { stroke: cobalto, strokeOpacity: 1, duration: quieto ? 0 : 0.15 }, '<');
     }
     tl.to(punto, { opacity: 0, duration: 0.12 })
-      .to(nodo, { attr: { r: r * 1.9 }, fill: cobalto, duration: 0.3, ease: 'salida' }, '<')
-      .call(() => emitirPulso(1, true), [], '<');
+      .to(nodo, { attr: { r: r * 1.9 }, fill: cobalto, duration: 0.3, ease: 'salida' }, '<');
     if (!quieto) {
       tl.fromTo(anillo, { attr: { r: r * 1.9, 'stroke-width': 1.4 }, opacity: 0.9 },
         { attr: { r: r * 1.9 + 9, 'stroke-width': 0.2 }, opacity: 0, duration: 1.4, ease: 'salida', repeat: -1, repeatDelay: 0.4 });

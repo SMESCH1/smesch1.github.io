@@ -61,7 +61,9 @@ export function CarruselFila({ activo, onIr, pausado, anunciar }: Props) {
                   {p.cifra && frente ? <Cifra valor={p.cifra.valor} decimales={p.cifra.decimales} rotulo={tx.cifra!} /> : <span />}
                   {p.codigo
                     ? <a className="enlace" href={p.codigo} draggable={false} tabIndex={frente ? 0 : -1}>{t.proyectos.codigo}</a>
-                    : <span className="privado">{t.proyectos.privado}</span>}
+                    : p.caso
+                      ? <a className="enlace" href={p.caso} draggable={false} tabIndex={frente ? 0 : -1}>{t.proyectos.caso}</a>
+                      : <span className="privado">{t.proyectos.privado}</span>}
                 </div>
               </article>
             );

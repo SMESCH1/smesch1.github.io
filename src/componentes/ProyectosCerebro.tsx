@@ -5,9 +5,8 @@ import { PROYECTOS } from '../contenido/proyectos';
 import { CarruselFila } from './CarruselFila';
 import { Firma } from './Textos';
 import { CerebroInteractivo } from '../cerebro/CerebroInteractivo';
-import { Registro } from '../cerebro/Registro';
 
-/** "My projects" en la portada: el carrusel arriba (alto fijo) y el cerebro abajo, sincronizados.
+/** "My projects" en la portada: el cerebro arriba y, debajo, el título y el carrusel (alto fijo), sincronizados.
  *  Avanza solo salvo con el cursor o el foco adentro, o con la portada fuera de pantalla. */
 export function ProyectosCerebro() {
   const { t, idioma } = usePreferencias();
@@ -32,13 +31,11 @@ export function ProyectosCerebro() {
       onFocus={() => { setEncima(true); setToco(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setEncima(false); }}
     >
-      <h2 id="titulo-mis-proyectos" className="titulo lado-titulo"><Firma partes={t.misProyectos.titulo} /></h2>
-      <CarruselFila activo={activo} onIr={(p) => { if (encima) setToco(true); ir(p); }} pausado={encima || !enPantalla} anunciar={toco} />
       <div className="lado-cerebro">
         <CerebroInteractivo proyectos={nodos} activo={activo} onElegir={elegir} etiqueta={t.misProyectos.cerebro} enPantalla={enPantalla} />
-        <Registro leyenda={t.misProyectos.registro} enPantalla={enPantalla} />
-        <p className="nota-mapa">{t.misProyectos.nota}</p>
       </div>
+      <h2 id="titulo-mis-proyectos" className="titulo lado-titulo"><Firma partes={t.misProyectos.titulo} /></h2>
+      <CarruselFila activo={activo} onIr={(p) => { if (encima) setToco(true); ir(p); }} pausado={encima || !enPantalla} anunciar={toco} />
     </section>
   );
 }

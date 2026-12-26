@@ -1,21 +1,16 @@
-import { useRef } from 'react';
 import type { ReactNode } from 'react';
-import { useInView } from 'motion/react';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { partirResaltado } from '../lib/resaltado';
 import { usePreferencias } from '../contexto/preferencias';
 
-/** Un título con firma (gusto-visual): [antes, palabra clave en cobalto y subrayada, después]. */
+/** Un título con firma (gusto-visual): [antes, palabra clave en el azul de la firma, después]. */
 export function Firma({ partes }: { partes: readonly [string, string, string] }) {
   return <>{partes[0]}<span className="clave">{partes[1]}</span>{partes[2]}</>;
 }
 
-/** El resaltador recto: un bloque sol que se extiende de izquierda a derecha la primera vez que se ve.
- *  En oscuro, como manda el gusto, la palabra en sol y en negrita, sin bloque. */
+/** El resaltador (gusto-visual): la frase que importa, en negrita lila y sin bloque. */
 export function Resaltado({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const visto = useInView(ref, { once: true, margin: '-15% 0px' });
-  return <span ref={ref} className={`resaltado${visto ? ' visto' : ''}`}>{children}</span>;
+  return <mark className="resaltado">{children}</mark>;
 }
 
 /** Un párrafo donde `==así==` se resalta. */
