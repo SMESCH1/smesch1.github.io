@@ -134,9 +134,9 @@ export const PROYECTOS: Proyecto[] = [
     },
   },
   {
-    // Repo privado (SMESCH1/mi-amigo-el-fit): sin enlace al código. Fuente: su README y PROXIMOS-PASOS.md.
+    // Enlaza a la copia pública sin historial (SMESCH1/mi-amigo-el-fit-app, 26/12/2026); el repo de trabajo sigue privado.
     // La app solo se usa por Tailscale: acá no van nombres de máquinas, rutas ni detalles de la operación.
-    id: 'fit', nodo: 'B2',
+    id: 'fit', nodo: 'B2', codigo: 'https://github.com/SMESCH1/mi-amigo-el-fit-app',
     tech: ['Next.js 16 / PWA', 'SQLite / FTS5', 'Claude', 'Docker / Tailscale'],
     cifra: { valor: 1225, decimales: 0 },
     textos: {

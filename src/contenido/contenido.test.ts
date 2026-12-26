@@ -44,7 +44,7 @@ describe('proyectos', () => {
     for (const p of PROYECTOS) if (p.codigo !== undefined) expect(p.codigo).toMatch(/^https:\/\/github\.com\/SMESCH1\//);
   });
   test('no enlaza a repos privados (darían 404): TIAN, el pipeline, RATONIA y la tesis van sin enlace al código', () => {
-    const privados = ['tian', 'pipeline', 'ratonia', 'asd', 'fit'];
+    const privados = ['tian', 'pipeline', 'ratonia', 'asd'];
     for (const id of privados) expect(PROYECTOS.find((p) => p.id === id), id).not.toHaveProperty('codigo');
     // El pipeline tampoco enlaza a su caso de estudio: Sebastián no quiere darle visibilidad (25/12/2026).
     expect(PROYECTOS.find((p) => p.id === 'pipeline')).not.toHaveProperty('caso');
@@ -56,10 +56,10 @@ describe('proyectos', () => {
       expect(p, p.id).not.toHaveProperty('codigo');
     }
   });
-  test('mi-amigo-el-fit está en el hipotálamo y no enlaza a su repo, que es privado (sería un 404)', () => {
+  test('mi-amigo-el-fit está en el hipotálamo y enlaza a su copia pública, no al repo privado (sería un 404)', () => {
     const fit = PROYECTOS.find((p) => p.id === 'fit');
     expect(fit?.nodo).toBe('B2');
-    expect(fit).not.toHaveProperty('codigo');
+    expect(fit?.codigo).toBe('https://github.com/SMESCH1/mi-amigo-el-fit-app');
   });
 });
 
